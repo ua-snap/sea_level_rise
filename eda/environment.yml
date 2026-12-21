@@ -1,0 +1,19 @@
+name: slr-eda
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - gdal=3.12        # NOT 3.13.x: 3.13.3/3.13.4 fail to open 10 of the 70 Alaska rasters (see DATA_ISSUES.md #1)
+  - rasterio
+  - geopandas
+  - pyogrio
+  - shapely
+  - xarray
+  - rioxarray
+  - netcdf4
+  - numpy
+  - pandas
+  - matplotlib-base
+  - cartopy
+  - pymupdf
+  - tabulate
