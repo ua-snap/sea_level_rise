@@ -138,7 +138,7 @@ Below is what one query returns: Kotlik under Intermediate. The newly wet area j
 - 100 random windows are identical to direct reads of the COGs.
 - Utqiaġvik's windows are all NaN.
 
-The build script, verification and a draft `wcst_import` recipe are in [`coverage/`](../coverage/README.md). The recipe has not been tested against rasdaman yet.
+The build script, verification and the `wcst_import` recipe are in [`coverage/`](../coverage/README.md). The coverage was ingested on Zeus on 2026-12-22 as the test coverage `slr_community_depth_test`.
 
 ## 5. Questions the data can answer
 

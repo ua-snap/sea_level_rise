@@ -19,7 +19,7 @@
   "recipe": {
     "name": "general_coverage",
     "options": {
-      "tiling": "REGULAR [0:0, 0:0, 0:13, 0:324, 0:324] tile size 5915000",
+      "tiling": "ALIGNED [0:0, 0:0, 0:6, 0:324, 0:324] tile size 2957500",
       "wms_import": false,
       "import_order": "ascending",
       "coverage": {

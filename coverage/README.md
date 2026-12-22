@@ -55,6 +55,34 @@ There are 393 communities: every point in SNAP's `alaska_point_locations.csv` fl
 | `build_community_coverage.py` | builds `<DATA>/preprocessed/community_coverage/slr_community_depth.nc` (and `community_windows.csv`) from the depth COGs (`sbatch jobs/build_community_coverage.sbatch`) |
 | `verify_community_coverage.py` | checks the netCDF against independent reads (`sbatch jobs/verify_community_coverage.sbatch`) |
 | `plot_window_example.py` | `eda/figures/coverage_window_example.png`: one community's windows (default Kotlik) |
-| `ingest.json` | `wcst_import` `general_coverage` recipe (draft, not yet ingested) |
+| `ingest.json` | `wcst_import` `general_coverage` recipe (see Ingest below) |
 
 `<DATA>` is `/import/beegfs/SNAP/jdpaul3/sea_level_rise_data`. The depth COGs come from `eda/scripts/convert_depth.py`.
+
+## Ingest
+
+**Status:** ingested on Zeus on 2026-12-22 as the test coverage **`slr_community_depth_test`**. The recipe's `coverage_id` is the production name, `slr_community_depth`.
+
+These notes follow SNAP's `rasdaman-audit` guidance (`docs/rasdaman-tiling-guide.md`, Sections 5, 6 and 10).
+
+**Tiling:** `ALIGNED [0:0, 0:0, 0:6, 0:324, 0:324] tile size 2957500`, in `gridOrder` (community, scenario, year, row, col).
+- **Community is chunked to 1.** It's the large axis, and every query reads one community.
+- **The window is always whole.** Queries never ask for part of a window.
+- **Year is split into two 7-decade halves.** That gives 2.82 MiB tiles, within the 1–4 MB target. The whole 14 × 325 × 325 decade stack would be 5.6 MiB.
+- **Read cost:** the main query (one community, one scenario, all decades) reads 2 tiles and nothing it doesn't need. A single-decade query reads 7× what it returns.
+- **`ALIGNED`, not `REGULAR`:** the guide's house preference, after `REGULAR` exhausted memory on Zeus during the GIPL ingest. Every axis divides evenly here, so either would work.
+
+**Checks passed before ingest**, on the Chinook copy: `scripts/rasdaman_preingest_check.py ingest.json --file slr_community_depth.nc --skip-access`, and `rasdaman_metadata_check.py --text` on the recipe and on `ncdump -h` (no "into").
+
+**Rules that don't apply, and why:**
+- **Y axis decreasing:** `row` and `col` are `Index1D` axes with resolution 1, not geographic axes that take their resolution from the file. Row 0 is the northern edge anyway.
+- **X before Y:** that house rule guards against transposed GeoTIFFs from geographic coverages. Rasdaman can't georeference this coverage, so the API should request values as netCDF or JSON and build any GeoTIFF itself. The arrays are stored row-major (row, col), as images are.
+
+**On Zeus** (for this and any re-ingest):
+1. Ingest under a new coverage ID. Never re-run `wcst_import` against an existing coverage; delete it first.
+2. After copying: `chmod -R a+rX <copied folder>`, then check with `namei -l slr_community_depth.nc`.
+3. Run `python3 scripts/rasdaman_preingest_check.py ingest.json`; on the server it also checks file access.
+4. Dry run: `wcst_import.sh --recipe general_coverage --analyze` (or the house equivalent).
+5. After ingest, run the guide's Section 9 checks (`dbinfo` tile count 3,930 and tile shape) and `rasdaman_metadata_check.py --coverage slr_community_depth --probe all`.
+6. Confirm `DescribeCoverage` shows the `encoding` attribute on the `community` and `scenario` axes, and the global `community_metadata` string intact. It is about 60 KB and includes non-ASCII community names such as Utqiaġvik.
+7. Spot-check one cell against `community_windows.csv` and the source raster, e.g. the depth at `row(162), col(162)` for one community, scenario and year.
