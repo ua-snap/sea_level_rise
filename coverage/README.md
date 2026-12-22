@@ -4,6 +4,23 @@ A rasdaman coverage of EPA inundation depth for Alaska coastal communities. Inst
 
 Source data and caveats: [`../eda/EDA.md`](../eda/EDA.md) and [`../DATA_ISSUES.md`](../DATA_ISSUES.md).
 
+## Why not Rasdaman WMS
+
+These are **sparse, high-resolution data**: 30 m pixels, with values in only 0.3–0.8% of a statewide grid. That makes them a **poor fit for Rasdaman WMS, which is designed to return subsets of a full gridded domain**. Serving them through WMS would mean ingesting a statewide grid of 70 layers × 6.5 billion pixels (1.8 TB uncompressed), almost all of it empty, to answer queries that are always about one community.
+
+WMS also returns styled pictures, not values. The community products are all computed from values: newly inundated since 2020, the decade each pixel first floods, area within 1 or 5 km. So this coverage stores only the data around communities, on non-spatial index axes. Rasdaman serves the values through WCPS, and the API turns them into maps.
+
+## How the API serves a map
+
+1. The API reads the coverage description once at startup: the axis `encoding` dicts and each community's window origin (`community_metadata`).
+2. A request such as `/slr/community/AK210?scenario=Intermediate` becomes one WCPS query for that community and scenario: 14 decades × 325 × 325 values.
+3. The API attaches the window's georeferencing, a geotransform in EPSG:6393 built from the stored origin and the 30.92 m pixel size. The result is an exact copy of EPA's raster for that 10 km square.
+4. The API derives what to show (depth, newly wet since 2020, decade of first flooding, summary areas) and returns:
+   - a **GeoTIFF**: the georeferenced values, for download or GIS use;
+   - a **PNG map image** with its corner coordinates, for a web map. The API reprojects the window to the map's projection, applies the colour ramp and makes empty pixels transparent, and the frontend overlays it as a static image. If the map is in EPSG:3338, no reprojection is needed: it differs from EPSG:6393 by under a metre.
+
+The only resampling is that final reprojection for display, which WMS would also do.
+
 ## Structure
 
 | Axis | Size | Values | Type |
@@ -18,7 +35,7 @@ One band, `depth`: float32, **positive feet** of water below projected local mea
 
 Size: 393 × 5 × 14 × 325 × 325 float32 = 11.6 GB uncompressed.
 
-**Why `row`/`col` and not `x`/`y`.** The coverage is non-spatial: every axis uses an `OGC/0/Index1D` CRS with its own label, like SNAP's `stream_id` coverages. The pixel axes are window indices, not map coordinates, so the names avoid `x`/`y`/`lat`/`lon`. Those names mean geographic axes to rasdaman, to WMS and to anyone reading the API code. WMS and geographic subsetting do not apply to this coverage.
+**Why `row`/`col` and not `x`/`y`.** The coverage is non-spatial: every axis uses an `OGC/0/Index1D` CRS with its own label, like SNAP's `stream_id` coverages. The pixel axes are window indices, not map coordinates, so the names avoid `x`/`y`/`lat`/`lon`. Those names mean geographic axes to rasdaman, to WMS and to anyone reading the API code. WMS and geographic subsetting do not apply to this coverage (see above).
 
 ## Windows
 

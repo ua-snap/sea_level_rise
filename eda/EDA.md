@@ -111,6 +111,8 @@ The paper gives no Alaska-specific numbers to compare against. Its own validatio
 
 A statewide coverage (scenario × year × y × x) would be 70 × 6.5 billion pixels, 1.8 TB as float32, of which only 0.3–0.8% hold data. And the API's queries are about places: what happens around this community? A single number per community (as in `tables/community_summary.csv`) throws away the spatial pattern, which is the point of this dataset: whether new water reaches the runway, the landfill or the houses, or stays in the tundra ponds 3 km away. So the proposed coverage stores, for each coastal community, a square window of the depth raster centred on the community, and the API returns the whole window.
 
+These are **sparse, high-resolution data**, a **poor fit for Rasdaman WMS, which is designed to return subsets of a full gridded domain**. WMS would mean storing the near-empty statewide grid, and it returns styled pictures rather than the values the community products are computed from. Rasdaman instead serves the windows' values through WCPS. The API attaches each window's georeferencing and returns a GeoTIFF, or a PNG map image with corner coordinates for a web map. See [`coverage/README.md`](../coverage/README.md#why-not-rasdaman-wms).
+
 | Axis | Size | Values |
 |---|---:|---|
 | `community` | 393 | index → SNAP point id (axis `encoding` attribute) |
