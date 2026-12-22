@@ -101,6 +101,8 @@ Equation 1 gives depth in feet = (DEM_LMSL [m] − SLR [cm] / 100) × 3.28084, k
 
 **Implication.** Raw depth at a point is not "flooding caused by sea-level rise". Community summaries should report *new* inundation, meaning pixels or area wet in year Y but not in the 2020 layer. They should also flag points that sit on already-wet surfaces.
 
+**Reporting status.** Not yet raised with the data producers. The flat-basin finding (statewide paragraph above) was left out of the email draft for now, pending SNAP review.
+
 ## 6. Geotransforms differ in the 11th significant digit
 
 All 70 rasters have the same size (103,674 × 62,520) and the same upper-left x. They fall into two geotransform sets:
@@ -132,3 +134,5 @@ Depths below −30 ft are almost absent: 39–117 pixels statewide (≤ 0.11 km�
 | Near Prudhoe Bay, 70.29° N 148.52° W | about 800 pixels deeper than −30 ft (0.75 km²) | −66 ft at connection, −75 ft High/2150 | 2070 (Int-High, High), 2080 (Int), 2090 (Int-Low), 2120 (Low) |
 
 When the Prudhoe Bay pit connects, the layer minimum jumps from about −51 to −66 ft. Both are far deeper than natural coastal lowland, and are most likely excavations (gravel mine pit, dredged basin) or elevation-model artifacts. They were not checked against imagery. They distort colour scales and summary statistics (minimum, mean depth) but hardly affect area.
+
+**Reporting status.** Not yet raised with the data producers. It was left out of the email draft for now, pending SNAP review.
