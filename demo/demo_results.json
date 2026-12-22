@@ -1,0 +1,2775 @@
+{
+ "describe": {
+  "query": "for $c in (slr_community_depth_test) return describe($c, \"application/json\", \"outputType=GeneralGridCoverage\")",
+  "seconds": 0.037,
+  "bytes": 73467,
+  "axes": [
+   {
+    "type": "RegularAxisType",
+    "axisLabel": "community",
+    "lowerBound": -0.5,
+    "upperBound": 392.5,
+    "uomLabel": "GridSpacing",
+    "resolution": 1
+   },
+   {
+    "type": "RegularAxisType",
+    "axisLabel": "scenario",
+    "lowerBound": -0.5,
+    "upperBound": 4.5,
+    "uomLabel": "GridSpacing",
+    "resolution": 1
+   },
+   {
+    "type": "IrregularAxisType",
+    "axisLabel": "year",
+    "uomLabel": "GridSpacing",
+    "coordinate": [
+     2020,
+     2030,
+     2040,
+     2050,
+     2060,
+     2070,
+     2080,
+     2090,
+     2100,
+     2110,
+     2120,
+     2130,
+     2140,
+     2150
+    ]
+   },
+   {
+    "type": "RegularAxisType",
+    "axisLabel": "row",
+    "lowerBound": -0.5,
+    "upperBound": 324.5,
+    "uomLabel": "GridSpacing",
+    "resolution": 1
+   },
+   {
+    "type": "RegularAxisType",
+    "axisLabel": "col",
+    "lowerBound": -0.5,
+    "upperBound": 324.5,
+    "uomLabel": "GridSpacing",
+    "resolution": 1
+   }
+  ],
+  "band": {
+   "_FillValue": "nan",
+   "long_name": "water depth below projected local mean sea level",
+   "units": "ft",
+   "comment": "Positive feet (EPA's rasters store the same values as negative feet). NaN: not inundated in this layer (dry land, or open water / outside the analysis area, which the EPA rasters exclude). Median NOAA projection only."
+  },
+  "global": {
+   "title": "EPA sea level rise inundation depth, 10 km windows centred on Alaska coastal communities",
+   "source": "EPA, Spatially explicit sea level rise projections (doi:10.23719/1532235), Alaska geodatabase 2022_SLR_Data_R10_Alaska (Zenodo 15265448), NOAA 2022 scenarios; Konfirst, Feinman & Morefield 2026, Sci Data 13:1053",
+   "crs": "EPSG:6393 (NAD83(2011) / Alaska Albers)",
+   "pixel_size_m": "30.9223789666124",
+   "window_size_px": "325",
+   "community_pixel": "row 162, col 162",
+   "community_metadata_note": "origin_x/origin_y: EPSG:6393 coordinates of the upper-left corner of window pixel (row 0, col 0). Geotransform: (origin_x, pixel_size_m, 0, origin_y, 0, -pixel_size_m). modeled=False: the community lies outside the area EPA modelled; its windows are all NaN (no data, not 'no inundation')."
+  }
+ },
+ "scenario_encoding": {
+  "0": "Low",
+  "1": "Intermediate-Low",
+  "2": "Intermediate",
+  "3": "Intermediate-High",
+  "4": "High"
+ },
+ "scenarios": [
+  "Low",
+  "Intermediate",
+  "High"
+ ],
+ "scen_idx": [
+  0,
+  2,
+  4
+ ],
+ "years": [
+  2020,
+  2030,
+  2040,
+  2050,
+  2060,
+  2070,
+  2080,
+  2090,
+  2100
+ ],
+ "communities": {
+  "AK176": {
+   "index": 113,
+   "meta": {
+    "id": "AK176",
+    "name": "Kaktovik",
+    "latitude": 70.1131,
+    "longitude": -143.6623,
+    "origin_x": 392909.9146,
+    "origin_y": 2273295.782,
+    "modeled": true
+   },
+   "query": {
+    "query": "for $c in (slr_community_depth_test) return encode({ Low: $c[community(113), scenario(0), year(2020:2100)]; Intermediate: $c[community(113), scenario(2), year(2020:2100)]; High: $c[community(113), scenario(4), year(2020:2100)] }, \"application/netcdf\")",
+    "seconds": 0.453,
+    "bytes": 11547677,
+    "shape": [
+     3,
+     9,
+     325,
+     325
+    ]
+   },
+   "metrics": [
+    {
+     "scenario": "Low",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.24,
+     "new_inundation_km2_1km": 0.001,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.145,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.44,
+     "new_inundation_km2_1km": 0.003,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.347,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.64,
+     "new_inundation_km2_1km": 0.005,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.552,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.81,
+     "new_inundation_km2_1km": 0.007,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.724,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.99,
+     "new_inundation_km2_1km": 0.008,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.924,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": 1.12,
+     "new_inundation_km2_1km": 0.008,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.159,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2090,
+     "depth_ft_at_point": null,
+     "rise_ft": 1.25,
+     "new_inundation_km2_1km": 0.009,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.326,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2100,
+     "depth_ft_at_point": null,
+     "rise_ft": 1.33,
+     "new_inundation_km2_1km": 0.01,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.473,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.27,
+     "new_inundation_km2_1km": 0.003,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.197,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.54,
+     "new_inundation_km2_1km": 0.004,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.463,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.84,
+     "new_inundation_km2_1km": 0.007,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.768,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": 1.21,
+     "new_inundation_km2_1km": 0.009,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.293,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": 1.61,
+     "new_inundation_km2_1km": 0.012,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.987,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": 2.08,
+     "new_inundation_km2_1km": 0.017,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 2.948,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2090,
+     "depth_ft_at_point": null,
+     "rise_ft": 2.68,
+     "new_inundation_km2_1km": 0.052,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 4.606,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2100,
+     "depth_ft_at_point": null,
+     "rise_ft": 3.36,
+     "new_inundation_km2_1km": 0.283,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 6.725,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.3,
+     "new_inundation_km2_1km": 0.003,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.23,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.66,
+     "new_inundation_km2_1km": 0.005,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.598,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": 1.14,
+     "new_inundation_km2_1km": 0.008,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.209,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": 1.77,
+     "new_inundation_km2_1km": 0.013,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 2.293,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": 2.63,
+     "new_inundation_km2_1km": 0.049,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 4.247,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": 3.58,
+     "new_inundation_km2_1km": 0.303,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 7.219,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2090,
+     "depth_ft_at_point": null,
+     "rise_ft": 4.64,
+     "new_inundation_km2_1km": 0.339,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 8.692,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2100,
+     "depth_ft_at_point": null,
+     "rise_ft": 5.74,
+     "new_inundation_km2_1km": 0.384,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 9.853,
+     "no_longer_inundated_km2_5km": 0.0
+    }
+   ],
+   "point_first_inundated": {
+    "Low": null,
+    "Intermediate": null,
+    "High": null
+   },
+   "check": [
+    {
+     "metric": "new_km2_1km_int_2050",
+     "eda": 0.007,
+     "api": 0.007,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_int_2050",
+     "eda": 0.768,
+     "api": 0.768,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_int_2050",
+     "eda": 0.844,
+     "api": 0.84,
+     "match": true
+    },
+    {
+     "metric": "new_km2_1km_int_2100",
+     "eda": 0.283,
+     "api": 0.283,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_int_2100",
+     "eda": 6.725,
+     "api": 6.725,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_int_2100",
+     "eda": 3.365,
+     "api": 3.36,
+     "match": true
+    },
+    {
+     "metric": "new_km2_1km_high_2050",
+     "eda": 0.008,
+     "api": 0.008,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_high_2050",
+     "eda": 1.209,
+     "api": 1.209,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_high_2050",
+     "eda": 1.136,
+     "api": 1.14,
+     "match": true
+    },
+    {
+     "metric": "new_km2_1km_high_2100",
+     "eda": 0.384,
+     "api": 0.384,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_high_2100",
+     "eda": 9.853,
+     "api": 9.853,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_high_2100",
+     "eda": 5.741,
+     "api": 5.74,
+     "match": true
+    },
+    {
+     "metric": "first_wet_S030",
+     "eda": null,
+     "api": null,
+     "match": true
+    },
+    {
+     "metric": "first_wet_S100",
+     "eda": null,
+     "api": null,
+     "match": true
+    },
+    {
+     "metric": "first_wet_S200",
+     "eda": null,
+     "api": null,
+     "match": true
+    }
+   ],
+   "n_check": 15,
+   "n_match": 15
+  },
+  "AK358": {
+   "index": 246,
+   "meta": {
+    "id": "AK358",
+    "name": "Shishmaref",
+    "latitude": 66.2567,
+    "longitude": -166.072,
+    "origin_x": -546109.9675,
+    "origin_y": 1865336.8363,
+    "modeled": true
+   },
+   "query": {
+    "query": "for $c in (slr_community_depth_test) return encode({ Low: $c[community(246), scenario(0), year(2020:2100)]; Intermediate: $c[community(246), scenario(2), year(2020:2100)]; High: $c[community(246), scenario(4), year(2020:2100)] }, \"application/netcdf\")",
+    "seconds": 0.327,
+    "bytes": 11547677,
+    "shape": [
+     3,
+     9,
+     325,
+     325
+    ]
+   },
+   "metrics": [
+    {
+     "scenario": "Low",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.14,
+     "new_inundation_km2_1km": 0.001,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.164,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.27,
+     "new_inundation_km2_1km": 0.003,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.46,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.4,
+     "new_inundation_km2_1km": 0.007,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.696,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.52,
+     "new_inundation_km2_1km": 0.008,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.841,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.58,
+     "new_inundation_km2_1km": 0.008,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.023,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.62,
+     "new_inundation_km2_1km": 0.008,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.084,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2090,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.66,
+     "new_inundation_km2_1km": 0.01,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.124,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2100,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.79,
+     "new_inundation_km2_1km": 0.011,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.344,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.19,
+     "new_inundation_km2_1km": 0.002,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.36,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.4,
+     "new_inundation_km2_1km": 0.006,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.726,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.66,
+     "new_inundation_km2_1km": 0.009,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.16,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.95,
+     "new_inundation_km2_1km": 0.013,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.767,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": 1.31,
+     "new_inundation_km2_1km": 0.033,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 2.849,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": 1.75,
+     "new_inundation_km2_1km": 0.052,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 3.992,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2090,
+     "depth_ft_at_point": null,
+     "rise_ft": 2.32,
+     "new_inundation_km2_1km": 0.091,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 5.155,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2100,
+     "depth_ft_at_point": null,
+     "rise_ft": 2.96,
+     "new_inundation_km2_1km": 0.138,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 6.155,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.25,
+     "new_inundation_km2_1km": 0.002,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.499,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.56,
+     "new_inundation_km2_1km": 0.007,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.015,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": 1.02,
+     "new_inundation_km2_1km": 0.02,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.923,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": 1.7,
+     "new_inundation_km2_1km": 0.049,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 3.882,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": 2.58,
+     "new_inundation_km2_1km": 0.11,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 5.592,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": 3.61,
+     "new_inundation_km2_1km": 0.189,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 6.838,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2090,
+     "depth_ft_at_point": null,
+     "rise_ft": 4.75,
+     "new_inundation_km2_1km": 0.317,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 7.795,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2100,
+     "depth_ft_at_point": null,
+     "rise_ft": 5.96,
+     "new_inundation_km2_1km": 0.536,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 8.567,
+     "no_longer_inundated_km2_5km": 0.0
+    }
+   ],
+   "point_first_inundated": {
+    "Low": null,
+    "Intermediate": null,
+    "High": null
+   },
+   "check": [
+    {
+     "metric": "new_km2_1km_int_2050",
+     "eda": 0.009,
+     "api": 0.009,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_int_2050",
+     "eda": 1.16,
+     "api": 1.16,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_int_2050",
+     "eda": 0.656,
+     "api": 0.66,
+     "match": true
+    },
+    {
+     "metric": "new_km2_1km_int_2100",
+     "eda": 0.138,
+     "api": 0.138,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_int_2100",
+     "eda": 6.155,
+     "api": 6.155,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_int_2100",
+     "eda": 2.962,
+     "api": 2.96,
+     "match": true
+    },
+    {
+     "metric": "new_km2_1km_high_2050",
+     "eda": 0.02,
+     "api": 0.02,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_high_2050",
+     "eda": 1.923,
+     "api": 1.923,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_high_2050",
+     "eda": 1.025,
+     "api": 1.02,
+     "match": true
+    },
+    {
+     "metric": "new_km2_1km_high_2100",
+     "eda": 0.536,
+     "api": 0.536,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_high_2100",
+     "eda": 8.568,
+     "api": 8.567,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_high_2100",
+     "eda": 5.965,
+     "api": 5.96,
+     "match": true
+    },
+    {
+     "metric": "first_wet_S030",
+     "eda": null,
+     "api": null,
+     "match": true
+    },
+    {
+     "metric": "first_wet_S100",
+     "eda": null,
+     "api": null,
+     "match": true
+    },
+    {
+     "metric": "first_wet_S200",
+     "eda": null,
+     "api": null,
+     "match": true
+    }
+   ],
+   "n_check": 15,
+   "n_match": 15
+  },
+  "AK271": {
+   "index": 179,
+   "meta": {
+    "id": "AK271",
+    "name": "Newtok",
+    "latitude": 60.9427,
+    "longitude": -164.629,
+    "origin_x": -576568.5107,
+    "origin_y": 1268596.767,
+    "modeled": true
+   },
+   "query": {
+    "query": "for $c in (slr_community_depth_test) return encode({ Low: $c[community(179), scenario(0), year(2020:2100)]; Intermediate: $c[community(179), scenario(2), year(2020:2100)]; High: $c[community(179), scenario(4), year(2020:2100)] }, \"application/netcdf\")",
+    "seconds": 0.335,
+    "bytes": 11547677,
+    "shape": [
+     3,
+     9,
+     325,
+     325
+    ]
+   },
+   "metrics": [
+    {
+     "scenario": "Low",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.1,
+     "new_inundation_km2_1km": 0.009,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.126,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.2,
+     "new_inundation_km2_1km": 0.017,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.223,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.3,
+     "new_inundation_km2_1km": 0.026,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.331,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.38,
+     "new_inundation_km2_1km": 0.033,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.416,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.45,
+     "new_inundation_km2_1km": 0.042,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.524,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.51,
+     "new_inundation_km2_1km": 0.048,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.668,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2090,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.58,
+     "new_inundation_km2_1km": 0.054,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.981,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2100,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.65,
+     "new_inundation_km2_1km": 0.06,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.043,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.15,
+     "new_inundation_km2_1km": 0.012,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.173,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.29,
+     "new_inundation_km2_1km": 0.026,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.322,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.51,
+     "new_inundation_km2_1km": 0.049,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.906,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.77,
+     "new_inundation_km2_1km": 0.066,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.184,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": 1.07,
+     "new_inundation_km2_1km": 0.083,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.496,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": 1.46,
+     "new_inundation_km2_1km": 0.106,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 2.033,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2090,
+     "depth_ft_at_point": null,
+     "rise_ft": 1.98,
+     "new_inundation_km2_1km": 0.135,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 2.802,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2100,
+     "depth_ft_at_point": null,
+     "rise_ft": 2.6,
+     "new_inundation_km2_1km": 0.176,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 8.076,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.18,
+     "new_inundation_km2_1km": 0.015,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.187,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.47,
+     "new_inundation_km2_1km": 0.046,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.623,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.89,
+     "new_inundation_km2_1km": 0.075,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.279,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": 1.58,
+     "new_inundation_km2_1km": 0.112,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 2.218,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": 2.45,
+     "new_inundation_km2_1km": 0.167,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 5.359,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": 3.5,
+     "new_inundation_km2_1km": 1.042,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 25.755,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2090,
+     "depth_ft_at_point": null,
+     "rise_ft": 4.59,
+     "new_inundation_km2_1km": 1.574,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 33.166,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2100,
+     "depth_ft_at_point": null,
+     "rise_ft": 5.86,
+     "new_inundation_km2_1km": 1.865,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 42.406,
+     "no_longer_inundated_km2_5km": 0.0
+    }
+   ],
+   "point_first_inundated": {
+    "Low": null,
+    "Intermediate": null,
+    "High": null
+   },
+   "check": [
+    {
+     "metric": "new_km2_1km_int_2050",
+     "eda": 0.049,
+     "api": 0.049,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_int_2050",
+     "eda": 0.906,
+     "api": 0.906,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_int_2050",
+     "eda": 0.51,
+     "api": 0.51,
+     "match": true
+    },
+    {
+     "metric": "new_km2_1km_int_2100",
+     "eda": 0.176,
+     "api": 0.176,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_int_2100",
+     "eda": 8.076,
+     "api": 8.076,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_int_2100",
+     "eda": 2.6,
+     "api": 2.6,
+     "match": true
+    },
+    {
+     "metric": "new_km2_1km_high_2050",
+     "eda": 0.075,
+     "api": 0.075,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_high_2050",
+     "eda": 1.279,
+     "api": 1.279,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_high_2050",
+     "eda": 0.888,
+     "api": 0.89,
+     "match": true
+    },
+    {
+     "metric": "new_km2_1km_high_2100",
+     "eda": 1.865,
+     "api": 1.865,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_high_2100",
+     "eda": 42.406,
+     "api": 42.406,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_high_2100",
+     "eda": 5.856,
+     "api": 5.86,
+     "match": true
+    },
+    {
+     "metric": "first_wet_S030",
+     "eda": null,
+     "api": null,
+     "match": true
+    },
+    {
+     "metric": "first_wet_S100",
+     "eda": null,
+     "api": null,
+     "match": true
+    },
+    {
+     "metric": "first_wet_S200",
+     "eda": null,
+     "api": null,
+     "match": true
+    }
+   ],
+   "n_check": 15,
+   "n_match": 15
+  },
+  "AK96": {
+   "index": 63,
+   "meta": {
+    "id": "AK96",
+    "name": "Dillingham",
+    "latitude": 59.0397,
+    "longitude": -158.457,
+    "origin_x": -259799.6606,
+    "origin_y": 1018496.5659,
+    "modeled": true
+   },
+   "query": {
+    "query": "for $c in (slr_community_depth_test) return encode({ Low: $c[community(63), scenario(0), year(2020:2100)]; Intermediate: $c[community(63), scenario(2), year(2020:2100)]; High: $c[community(63), scenario(4), year(2020:2100)] }, \"application/netcdf\")",
+    "seconds": 0.329,
+    "bytes": 11547677,
+    "shape": [
+     3,
+     9,
+     325,
+     325
+    ]
+   },
+   "metrics": [
+    {
+     "scenario": "Low",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.03,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.014,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.1,
+     "new_inundation_km2_1km": 0.001,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.033,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.14,
+     "new_inundation_km2_1km": 0.002,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.048,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.16,
+     "new_inundation_km2_1km": 0.002,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.054,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.2,
+     "new_inundation_km2_1km": 0.002,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.08,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.19,
+     "new_inundation_km2_1km": 0.002,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.067,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2090,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.22,
+     "new_inundation_km2_1km": 0.002,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.088,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2100,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.27,
+     "new_inundation_km2_1km": 0.002,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.107,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.08,
+     "new_inundation_km2_1km": 0.001,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.024,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.16,
+     "new_inundation_km2_1km": 0.001,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.069,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.32,
+     "new_inundation_km2_1km": 0.002,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.142,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.5,
+     "new_inundation_km2_1km": 0.005,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.248,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.71,
+     "new_inundation_km2_1km": 0.009,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.362,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": 1.05,
+     "new_inundation_km2_1km": 0.012,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.554,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2090,
+     "depth_ft_at_point": null,
+     "rise_ft": 1.49,
+     "new_inundation_km2_1km": 0.016,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.774,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2100,
+     "depth_ft_at_point": null,
+     "rise_ft": 2.06,
+     "new_inundation_km2_1km": 0.021,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.059,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.11,
+     "new_inundation_km2_1km": 0.001,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.045,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.35,
+     "new_inundation_km2_1km": 0.003,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.163,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.73,
+     "new_inundation_km2_1km": 0.009,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.369,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": 1.32,
+     "new_inundation_km2_1km": 0.013,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.694,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": 2.15,
+     "new_inundation_km2_1km": 0.023,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.108,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": 3.15,
+     "new_inundation_km2_1km": 0.033,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.564,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2090,
+     "depth_ft_at_point": null,
+     "rise_ft": 4.16,
+     "new_inundation_km2_1km": 0.04,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 1.948,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2100,
+     "depth_ft_at_point": null,
+     "rise_ft": 5.31,
+     "new_inundation_km2_1km": 0.05,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 2.384,
+     "no_longer_inundated_km2_5km": 0.0
+    }
+   ],
+   "point_first_inundated": {
+    "Low": null,
+    "Intermediate": null,
+    "High": null
+   },
+   "check": [
+    {
+     "metric": "new_km2_1km_int_2050",
+     "eda": 0.002,
+     "api": 0.002,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_int_2050",
+     "eda": 0.141,
+     "api": 0.142,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_int_2050",
+     "eda": 0.323,
+     "api": 0.32,
+     "match": true
+    },
+    {
+     "metric": "new_km2_1km_int_2100",
+     "eda": 0.021,
+     "api": 0.021,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_int_2100",
+     "eda": 1.058,
+     "api": 1.059,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_int_2100",
+     "eda": 2.064,
+     "api": 2.06,
+     "match": true
+    },
+    {
+     "metric": "new_km2_1km_high_2050",
+     "eda": 0.009,
+     "api": 0.009,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_high_2050",
+     "eda": 0.369,
+     "api": 0.369,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_high_2050",
+     "eda": 0.73,
+     "api": 0.73,
+     "match": true
+    },
+    {
+     "metric": "new_km2_1km_high_2100",
+     "eda": 0.05,
+     "api": 0.05,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_high_2100",
+     "eda": 2.384,
+     "api": 2.384,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_high_2100",
+     "eda": 5.31,
+     "api": 5.31,
+     "match": true
+    },
+    {
+     "metric": "first_wet_S030",
+     "eda": null,
+     "api": null,
+     "match": true
+    },
+    {
+     "metric": "first_wet_S100",
+     "eda": null,
+     "api": null,
+     "match": true
+    },
+    {
+     "metric": "first_wet_S200",
+     "eda": null,
+     "api": null,
+     "match": true
+    }
+   ],
+   "n_check": 15,
+   "n_match": 15
+  },
+  "AK415": {
+   "index": 280,
+   "meta": {
+    "id": "AK415",
+    "name": "Unalaska",
+    "latitude": 53.8733,
+    "longitude": -166.533,
+    "origin_x": -825833.8076,
+    "origin_y": 511493.2404,
+    "modeled": true
+   },
+   "query": {
+    "query": "for $c in (slr_community_depth_test) return encode({ Low: $c[community(280), scenario(0), year(2020:2100)]; Intermediate: $c[community(280), scenario(2), year(2020:2100)]; High: $c[community(280), scenario(4), year(2020:2100)] }, \"application/netcdf\")",
+    "seconds": 0.346,
+    "bytes": 11547677,
+    "shape": [
+     3,
+     9,
+     325,
+     325
+    ]
+   },
+   "metrics": [
+    {
+     "scenario": "Low",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": -0.07,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.001,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.01
+    },
+    {
+     "scenario": "Low",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": -0.16,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.006,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.028
+    },
+    {
+     "scenario": "Low",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": -0.23,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.006,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.036
+    },
+    {
+     "scenario": "Low",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": -0.33,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.007,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.044
+    },
+    {
+     "scenario": "Low",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": -0.39,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.008,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.055
+    },
+    {
+     "scenario": "Low",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": -0.52,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.009,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.087
+    },
+    {
+     "scenario": "Low",
+     "year": 2090,
+     "depth_ft_at_point": null,
+     "rise_ft": -0.59,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.01,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.102
+    },
+    {
+     "scenario": "Low",
+     "year": 2100,
+     "depth_ft_at_point": null,
+     "rise_ft": -0.68,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.012,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.13
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": -0.03,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.002,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.007
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": -0.03,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.002,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.007
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.1,
+     "new_inundation_km2_1km": 0.005,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.019,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.23,
+     "new_inundation_km2_1km": 0.009,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.037,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.5,
+     "new_inundation_km2_1km": 0.015,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.069,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2090,
+     "depth_ft_at_point": 0.14,
+     "rise_ft": 0.92,
+     "new_inundation_km2_1km": 0.029,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.117,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2100,
+     "depth_ft_at_point": 0.67,
+     "rise_ft": 1.45,
+     "new_inundation_km2_1km": 0.058,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.19,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.14,
+     "new_inundation_km2_1km": 0.006,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.021,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.44,
+     "new_inundation_km2_1km": 0.013,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.059,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2060,
+     "depth_ft_at_point": 0.24,
+     "rise_ft": 0.99,
+     "new_inundation_km2_1km": 0.032,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.125,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2070,
+     "depth_ft_at_point": 1.06,
+     "rise_ft": 1.81,
+     "new_inundation_km2_1km": 0.07,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.221,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2080,
+     "depth_ft_at_point": 2.05,
+     "rise_ft": 2.8,
+     "new_inundation_km2_1km": 0.099,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.34,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2090,
+     "depth_ft_at_point": 3.1,
+     "rise_ft": 3.85,
+     "new_inundation_km2_1km": 0.131,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.432,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2100,
+     "depth_ft_at_point": 4.28,
+     "rise_ft": 5.03,
+     "new_inundation_km2_1km": 0.16,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.541,
+     "no_longer_inundated_km2_5km": 0.0
+    }
+   ],
+   "point_first_inundated": {
+    "Low": null,
+    "Intermediate": 2090,
+    "High": 2060
+   },
+   "check": [
+    {
+     "metric": "new_km2_1km_int_2050",
+     "eda": 0.0,
+     "api": 0.0,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_int_2050",
+     "eda": 0.0,
+     "api": 0.0,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_int_2050",
+     "eda": 0.0,
+     "api": 0.0,
+     "match": true
+    },
+    {
+     "metric": "new_km2_1km_int_2100",
+     "eda": 0.058,
+     "api": 0.058,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_int_2100",
+     "eda": 0.19,
+     "api": 0.19,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_int_2100",
+     "eda": 1.452,
+     "api": 1.45,
+     "match": true
+    },
+    {
+     "metric": "new_km2_1km_high_2050",
+     "eda": 0.013,
+     "api": 0.013,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_high_2050",
+     "eda": 0.059,
+     "api": 0.059,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_high_2050",
+     "eda": 0.435,
+     "api": 0.44,
+     "match": true
+    },
+    {
+     "metric": "new_km2_1km_high_2100",
+     "eda": 0.16,
+     "api": 0.16,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_high_2100",
+     "eda": 0.541,
+     "api": 0.541,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_high_2100",
+     "eda": 5.033,
+     "api": 5.03,
+     "match": true
+    },
+    {
+     "metric": "first_wet_S030",
+     "eda": null,
+     "api": null,
+     "match": true
+    },
+    {
+     "metric": "first_wet_S100",
+     "eda": 2090,
+     "api": 2090,
+     "match": true
+    },
+    {
+     "metric": "first_wet_S200",
+     "eda": 2060,
+     "api": 2060,
+     "match": true
+    }
+   ],
+   "n_check": 15,
+   "n_match": 15
+  },
+  "AK361": {
+   "index": 248,
+   "meta": {
+    "id": "AK361",
+    "name": "Skagway",
+    "latitude": 59.4583,
+    "longitude": -135.314,
+    "origin_x": 1036899.379,
+    "origin_y": 1204309.1411,
+    "modeled": true
+   },
+   "query": {
+    "query": "for $c in (slr_community_depth_test) return encode({ Low: $c[community(248), scenario(0), year(2020:2100)]; Intermediate: $c[community(248), scenario(2), year(2020:2100)]; High: $c[community(248), scenario(4), year(2020:2100)] }, \"application/netcdf\")",
+    "seconds": 0.339,
+    "bytes": 11547677,
+    "shape": [
+     3,
+     9,
+     325,
+     325
+    ]
+   },
+   "metrics": [
+    {
+     "scenario": "Low",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": -0.55,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.044
+    },
+    {
+     "scenario": "Low",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": -1.1,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.001,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.079
+    },
+    {
+     "scenario": "Low",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": -1.66,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.002,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.133
+    },
+    {
+     "scenario": "Low",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": -2.21,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.004,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.177
+    },
+    {
+     "scenario": "Low",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": -2.76,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.006,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.245
+    },
+    {
+     "scenario": "Low",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": -3.34,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.007,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.301
+    },
+    {
+     "scenario": "Low",
+     "year": 2090,
+     "depth_ft_at_point": null,
+     "rise_ft": -3.89,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.007,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.352
+    },
+    {
+     "scenario": "Low",
+     "year": 2100,
+     "depth_ft_at_point": null,
+     "rise_ft": -4.41,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.009,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.447
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": -0.52,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.046
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": -1.01,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.001,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.076
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": -1.46,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.001,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.119
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": -1.88,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.003,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.152
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": -2.26,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.004,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.181
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": -2.52,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.005,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.213
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2090,
+     "depth_ft_at_point": null,
+     "rise_ft": -2.65,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.006,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.242
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2100,
+     "depth_ft_at_point": null,
+     "rise_ft": -2.68,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.006,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.242
+    },
+    {
+     "scenario": "High",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.0,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": -0.49,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.042
+    },
+    {
+     "scenario": "High",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": -0.87,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.001,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.069
+    },
+    {
+     "scenario": "High",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": -1.1,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.001,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.078
+    },
+    {
+     "scenario": "High",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": -1.16,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.001,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.084
+    },
+    {
+     "scenario": "High",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": -1.02,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.001,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.076
+    },
+    {
+     "scenario": "High",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": -0.65,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.052
+    },
+    {
+     "scenario": "High",
+     "year": 2090,
+     "depth_ft_at_point": null,
+     "rise_ft": -0.32,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.025
+    },
+    {
+     "scenario": "High",
+     "year": 2100,
+     "depth_ft_at_point": null,
+     "rise_ft": 0.18,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.015,
+     "no_longer_inundated_km2_5km": 0.0
+    }
+   ],
+   "point_first_inundated": {
+    "Low": null,
+    "Intermediate": null,
+    "High": null
+   },
+   "check": [
+    {
+     "metric": "new_km2_1km_int_2050",
+     "eda": 0.0,
+     "api": 0.0,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_int_2050",
+     "eda": 0.0,
+     "api": 0.0,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_int_2050",
+     "eda": -1.458,
+     "api": -1.46,
+     "match": true
+    },
+    {
+     "metric": "new_km2_1km_int_2100",
+     "eda": 0.0,
+     "api": 0.0,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_int_2100",
+     "eda": 0.0,
+     "api": 0.0,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_int_2100",
+     "eda": -2.676,
+     "api": -2.68,
+     "match": true
+    },
+    {
+     "metric": "new_km2_1km_high_2050",
+     "eda": 0.0,
+     "api": 0.0,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_high_2050",
+     "eda": 0.0,
+     "api": 0.0,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_high_2050",
+     "eda": -1.099,
+     "api": -1.1,
+     "match": true
+    },
+    {
+     "metric": "new_km2_1km_high_2100",
+     "eda": 0.0,
+     "api": 0.0,
+     "match": true
+    },
+    {
+     "metric": "new_km2_5km_high_2100",
+     "eda": 0.015,
+     "api": 0.015,
+     "match": true
+    },
+    {
+     "metric": "rise_ft_high_2100",
+     "eda": 0.179,
+     "api": 0.18,
+     "match": true
+    },
+    {
+     "metric": "first_wet_S030",
+     "eda": null,
+     "api": null,
+     "match": true
+    },
+    {
+     "metric": "first_wet_S100",
+     "eda": null,
+     "api": null,
+     "match": true
+    },
+    {
+     "metric": "first_wet_S200",
+     "eda": null,
+     "api": null,
+     "match": true
+    }
+   ],
+   "n_check": 15,
+   "n_match": 15
+  },
+  "AK418": {
+   "index": 282,
+   "meta": {
+    "id": "AK418",
+    "name": "Utqia\u0121vik",
+    "latitude": 71.2905,
+    "longitude": -156.789,
+    "origin_x": -107383.2547,
+    "origin_y": 2373051.3766,
+    "modeled": false
+   },
+   "query": {
+    "query": "for $c in (slr_community_depth_test) return encode({ Low: $c[community(282), scenario(0), year(2020:2100)]; Intermediate: $c[community(282), scenario(2), year(2020:2100)]; High: $c[community(282), scenario(4), year(2020:2100)] }, \"application/netcdf\")",
+    "seconds": 0.331,
+    "bytes": 11547677,
+    "shape": [
+     3,
+     9,
+     325,
+     325
+    ]
+   },
+   "metrics": [
+    {
+     "scenario": "Low",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2090,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Low",
+     "year": 2100,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2090,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "Intermediate",
+     "year": 2100,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2020,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2030,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2040,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2050,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2060,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2070,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2080,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2090,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    },
+    {
+     "scenario": "High",
+     "year": 2100,
+     "depth_ft_at_point": null,
+     "rise_ft": null,
+     "new_inundation_km2_1km": 0.0,
+     "no_longer_inundated_km2_1km": 0.0,
+     "new_inundation_km2_5km": 0.0,
+     "no_longer_inundated_km2_5km": 0.0
+    }
+   ],
+   "point_first_inundated": {
+    "Low": null,
+    "Intermediate": null,
+    "High": null
+   },
+   "check": [],
+   "n_check": 0,
+   "n_match": 0
+  }
+ },
+ "seconds_total": 10.3
+}

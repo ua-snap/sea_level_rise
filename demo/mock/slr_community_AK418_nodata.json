@@ -1,0 +1,20 @@
+{
+  "_mock": "Mock response for a community outside the area EPA modeled. Show 'no data', not 'no inundation'.",
+  "request": {
+    "endpoint": "/slr/community/AK418",
+    "params": {
+      "scenario": "Intermediate"
+    }
+  },
+  "community": {
+    "id": "AK418",
+    "name": "Utqiaġvik",
+    "latitude": 71.2905,
+    "longitude": -156.789,
+    "modeled": false
+  },
+  "message": "EPA's sea level rise projections do not cover this community. No inundation data are available.",
+  "summary": null,
+  "maps": null,
+  "downloads": null
+}

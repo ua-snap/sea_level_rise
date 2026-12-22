@@ -21,6 +21,8 @@ WMS also returns styled pictures, not values. The community products are all com
 
 The only resampling is that final reprojection for display, which WMS would also do.
 
+A worked example, with live queries for six communities, maps, and a mock API response for frontend work, is in [`../demo/DEMO.md`](../demo/DEMO.md).
+
 ## Structure
 
 | Axis | Size | Values | Type |
