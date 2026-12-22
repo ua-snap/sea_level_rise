@@ -1,0 +1,78 @@
+{
+  "config": {
+    "service_url": "https://localhost/rasdaman/ows",
+    "tmp_directory": "/tmp/",
+    "crs_resolver": "https://localhost/def/",
+    "default_null_values": [
+      "nan"
+    ],
+    "mock": false,
+    "automated": true,
+    "insitu": false
+  },
+  "input": {
+    "coverage_id": "slr_community_depth",
+    "paths": [
+      "slr_community_depth.nc"
+    ]
+  },
+  "recipe": {
+    "name": "general_coverage",
+    "options": {
+      "tiling": "REGULAR [0:0, 0:0, 0:13, 0:324, 0:324] tile size 5915000",
+      "wms_import": false,
+      "import_order": "ascending",
+      "coverage": {
+        "crs": "OGC/0/Index1D?axis-label=\"community\"@OGC/0/Index1D?axis-label=\"scenario\"@OGC/0/Index1D?axis-label=\"year\"@OGC/0/Index1D?axis-label=\"row\"@OGC/0/Index1D?axis-label=\"col\"",
+        "metadata": {
+          "type": "xml",
+          "global": "auto"
+        },
+        "slicer": {
+          "type": "netcdf",
+          "pixelIsPoint": true,
+          "bands": [
+            {
+              "name": "depth",
+              "identifier": "depth",
+              "nilValue": "nan"
+            }
+          ],
+          "axes": {
+            "community": {
+              "min": "${netcdf:variable:community:min}",
+              "max": "${netcdf:variable:community:max}",
+              "gridOrder": 0,
+              "resolution": 1
+            },
+            "scenario": {
+              "min": "${netcdf:variable:scenario:min}",
+              "max": "${netcdf:variable:scenario:max}",
+              "gridOrder": 1,
+              "resolution": 1
+            },
+            "year": {
+              "min": "${netcdf:variable:year:min}",
+              "max": "${netcdf:variable:year:max}",
+              "directPositions": "${netcdf:variable:year}",
+              "irregular": true,
+              "gridOrder": 2
+            },
+            "row": {
+              "min": "${netcdf:variable:row:min}",
+              "max": "${netcdf:variable:row:max}",
+              "gridOrder": 3,
+              "resolution": 1
+            },
+            "col": {
+              "min": "${netcdf:variable:col:min}",
+              "max": "${netcdf:variable:col:max}",
+              "gridOrder": 4,
+              "resolution": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}
