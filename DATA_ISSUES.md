@@ -11,7 +11,7 @@
 | 1 | 10 of 70 `Depth` rasters | GDAL 3.13.x cannot open them ("Cannot find table fras_blk_…"). The data are present and open with GDAL 3.12.2. | **Resolved: reader bug, not a data defect.** Pin GDAL 3.12. | High for anyone on GDAL 3.13 |
 | 2 | Paper Usage Notes | Says files cover "decades 2000–2150". The files and Methods have 2020–2150. | Documentation | Low |
 | 3 | Raster values and metadata | Depths are stored as **negative feet**, with no units metadata. Pixels are 30.922 m, not 30 m. CRS is EPSG:6393, which the paper doesn't name. | Documentation | Low |
-| 4 | Raster extent | The raster grid is smaller than the polygon layers. It leaves out the **western Aleutians** (Attu, Shemya, Eareckson) and the **northernmost coast, including Utqiaġvik**. Those places have polygons but no depth values. | Verified | Medium |
+| 4 | Raster and polygon extent | Neither layer type models inundation north of about **71.1° N** or west of about **179° W**. That leaves out **Utqiaġvik** and Point Barrow, and the **western Aleutians** (Attu, Shemya, Eareckson). The polygon layers reach farther, but beyond those lines they hold only a band roughly 1 km wide along the shoreline, with no inland inundation. | Verified (cause unknown) | High for these communities |
 | 5 | Depth values | Many "inundated" pixels are flat surfaces in the elevation model (flattened lakes, lagoons, channels) that are already water in 2020. One value can account for 27–79% of a community's inundated pixels. | Verified (interpretation) | Medium |
 | 6 | Raster geotransforms | Two sets of grid parameters, differing by under 1 µm: 49 layers in one set, 21 in the other. Physically harmless, but the grids are not bit-identical for stacking or ingest. | Verified | Low |
 | 7 | `Area` polygon layers | Every feature in all 70 layers is invalid (OGC "Ring Self-intersection"). Polygon edges also differ from the raster's pixel edges by up to about half a pixel. | Verified | Low (Medium for overlay or union work) |
@@ -66,7 +66,7 @@ The paper's Usage Notes say "Each geodatabase contains files for each of the 5 S
 - **CRS.** It is EPSG:6393 (NAD83(2011) / Alaska Albers) for both rasters and polygons. That is the same projection as EPSG:3338 on a different NAD83 realization. The paper says only "equal area projections".
 - **Polygon fields.** The polygon layers have only `gridcode`, `Shape_Length` and `Shape_Area`.
 
-## 4. The depth rasters cover less area than the polygons
+## 4. The modeled data stop at about 71.1° N and 179° W
 
 | Layer type | x min | x max | y min | y max |
 |---|---:|---:|---:|---:|
@@ -75,10 +75,20 @@ The paper's Usage Notes say "Each geodatabase contains files for each of the 5 S
 
 Coordinates are in EPSG:6393, metres.
 
-- **West.** The raster edge is at about 179.7° W to 178.5° E at Aleutian latitudes, so the western Aleutians have no depth values. That is about 5,100 km² of High/2150 polygon area. The SNAP coastal points outside the grid are **Attu, Eareckson Air Station and Shemya Station**.
-- **North.** The raster top edge is at about 71.08–71.12° N. **Utqiaġvik (71.29° N) is 21 km north of it**, as are Point Barrow and the surrounding coast (about 187 km² of polygon area).
+The polygon layers have a larger bounding box than the rasters, but that does not mean they cover more of the modeled area. Beyond the raster grid they hold only a smooth band along the shoreline (figure below). An earlier version of this note (commit 565b46c) said the polygons covered Utqiaġvik and the western Aleutians; that was wrong.
 
-Those 4 of the SNAP point list's 396 coastal communities have inundation extents (polygons) but no depth values. The cut looks like a rectangular processing extent that was set without reference to the analysis-area polygon. The paper doesn't mention it.
+![High 2100 depth raster and Area polygons near Utqiaġvik and Attu](eda/figures/extent_gap.png)
+
+- **North.** The raster grid has been trimmed to the data: across the 70 layers the first non-empty row is row 2–17, i.e. within about 60–530 m of the top edge (about 71.08–71.11° N). Around Utqiaġvik the elevation-modeled inundation, in both the rasters and the polygons, runs right up to that line and stops along a straight east–west edge. North of it the polygons contain only the shoreline band, with none of the inland inundation found just south of it. **Utqiaġvik (71.29° N) is 21 km north of the line**, as are Point Barrow and the Elson Lagoon shore.
+- **West.** Every layer's first non-empty column is column 26 (about 179.0° W at 51.3° N); the grid edge is at about 179.7° W to 178.5° E at Aleutian latitudes. West of it, out to 172° E, the polygons are again only the shoreline band. On Attu and Shemya they trace the coast and contain no inland inundation. The SNAP coastal points affected are **Attu, Eareckson Air Station and Shemya Station**.
+
+**What the band is (interpretation).** The paper says the analysis area extends 0.5 mile (0.8 km) seaward of the shoreline, and that the final polygons were "merged with the Modified NLCD Open Water Polygons to produce a smooth, visually appealing marine border". The band matches that marine border: it marks sea, not projected flooding of land. At national scale, as in the paper's Fig. 1 (High 2100), this band is shaded around Utqiaġvik and the western Aleutians, so those places look covered.
+
+**Cause.** The cause is unknown and the paper doesn't mention the gap. It is not missing elevation data: the USGS 3DEP 1 arc-second tiles covering Utqiaġvik (n72w156, n72w157, n72w158, versions dated November 2019, so available before this dataset was produced) are 99.8% valid and show the land surface (maxima 13–22 m). The straight edges suggest a rectangular processing extent set without reference to the analysis-area polygon.
+
+**Consequence.** Those 4 of the SNAP point list's 396 coastal communities get no usable answer from either layer type. Our point lookup puts all four outside the Area polygons in all 70 layers. A tool built on the polygons would therefore answer "not inundated, even under High 2150" for them; they should be reported as no data. Utqiaġvik (population about 4,900 in 2020) is the largest community on Alaska's Arctic coast, so this matters for community tools.
+
+**Reporting status.** Included in the email draft to the data producers, with a request to reprocess or confirm.
 
 ## 5. Flat surfaces in the elevation model show up as "depth" (interpretation)
 

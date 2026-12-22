@@ -10,7 +10,7 @@ Problems found along the way are written up in [DATA_ISSUES.md](../DATA_ISSUES.m
 - **The values are what the paper says they are, typically to within 0.02 ft.** Differencing two layers cancels the elevation model and leaves the projected rise. At all 17 Alaska tide gauges with NOAA 2022 projections, that recovered rise matches NOAA's own numbers (median difference 0.02 ft; worst 0.58 ft at Nikiski, where the nearest usable pixels are 25 km away). Under Intermediate, 7 of the 17 gauges (Southeast, Cook Inlet, Kodiak) see sea level *fall* by 2100 because the land is rising.
 - **Raw depth at a point is misleading.** About 17,600 km² is already "inundated" in 2020, mostly flattened lakes, lagoons and river channels in the elevation model, and around communities a single depth value can cover anywhere from a quarter to nearly all of the wet pixels. Community lookups should report **newly inundated area relative to the same scenario's 2020 layer**, which is what `eda/tables/community_summary.csv` does. Even that includes flat basins that join the sea all at once: most of the new area through 2050, and a third of it by 2100 under Intermediate.
 - **The data need GDAL ≤ 3.12.** GDAL 3.13.x can't open 10 of the 70 rasters, though the data are intact (issue #1). All 70 have been converted losslessly to Cloud-Optimized GeoTIFFs on one canonical grid (3.6 GB total, from 55 GB of geodatabase), which is the ingest-ready form.
-- **Coverage gaps:** the raster grid leaves out the western Aleutians (Attu, Shemya, Eareckson) and the northernmost coast including Utqiaġvik (issue #4). The polygon layers cover them, but every polygon is geometrically invalid and their edges are offset from the pixels by up to half a pixel (issue #7).
+- **Coverage gaps:** neither the depth rasters nor the inundation polygons model the coast north of about 71.1° N, including Utqiaġvik and Point Barrow, or the western Aleutians west of about 179° W (Attu, Shemya, Eareckson) (issue #4). The polygons reach those places only as a band along the shoreline, so a polygon lookup there answers "not inundated" for every scenario and decade. That answer reflects the gap, not the projections. Separately, every polygon is geometrically invalid, and polygon edges are offset from the pixels by up to half a pixel (issue #7).
 - **What matters for communities:** under the Intermediate scenario, 23 of 392 coastal communities inside the raster gain at least 5 km² of new inundation within 5 km by 2100 (57 under High). The largest are in the Yukon–Kuskokwim Delta and Kotzebue Sound (Selawik, Kotlik, Mountain Village, Chaniliut, Napakiak). Newly wet area often arrives in steps, when a large low basin first connects to the sea.
 
 ---
@@ -104,7 +104,7 @@ The paper gives no Alaska-specific numbers to compare against. Its own validatio
 | Size | 55 GB | 3.6 GB (34–120 MB per layer; ZSTD + floating-point predictor, 512 px tiles, sparse) |
 | CRS | EPSG:6393 | EPSG:6393 (not reprojected) |
 | Units / description metadata | none | none yet: add on ingest |
-| Coverage | misses W Aleutians and Utqiaġvik (issue #4) | same |
+| Coverage | misses W Aleutians and Utqiaġvik; so do the polygons (issue #4) | same |
 
 Things to decide before ingest:
 
@@ -161,7 +161,7 @@ Wherever pixels near a community are wet in both 2020 and year Y, the depth diff
 
 ### Q4. Is this community's point inside the projected inundation extent?
 
-Yes or no per scenario and decade, from the raster pixel (`wet`) or from the polygons (`in_area_polygon`, which also works in the western Aleutians and at Utqiaġvik). Interpret with quirks 1 and 4: a point already wet in 2020 sits on a flattened water surface, and a point-pixel answer near the waterline is uncertain by about a pixel.
+Yes or no per scenario and decade, from the raster pixel (`wet`) or from the polygons (`in_area_polygon`). Neither works at Utqiaġvik or in the western Aleutians. There the polygon lookup returns "no" for all 70 layers only because those places were not modeled (issue #4), so an API should report them as no data. Interpret with quirks 1 and 4: a point already wet in 2020 sits on a flattened water surface, and a point-pixel answer near the waterline is uncertain by about a pixel.
 
 ## 6. What the data cannot answer
 
@@ -170,7 +170,7 @@ Yes or no per scenario and decade, from the raster pixel (`wet`) or from the pol
 - **Uncertainty ranges.** Only NOAA's median is used, not the 17th/83rd percentiles.
 - **Accurate depths on water bodies.** Depths over flattened lakes and channels reflect the DEM's water-surface elevation, not real water depth.
 - **Fine-scale or near-term change.** The elevation model is 30 m and of variable vertical accuracy in Alaska. Changes of a few tenths of a foot are below what it resolves, and that covers most communities through 2050 (median recovered rise 2020–2050 under Intermediate: +0.24 ft).
-- **Anything beyond the raster grid** (western Aleutians, Utqiaġvik): polygons only, no depths.
+- **Anything north of about 71.1° N or west of about 179° W** (Utqiaġvik, Point Barrow, western Aleutians): not modeled in either layer type. The polygons there are only a shoreline band (issue #4).
 - **Year-by-year values.** Decades only; interpolating between them ignores the connectivity steps (quirk 3).
 
 ## 7. Reproducing this
@@ -192,7 +192,8 @@ sbatch jobs/coarse_grids.sbatch          # 70 x coarse_grids.py -> <DATA>/cache/
 $PY fetch_noaa_gauges.py                 # NOAA CO-OPS 2022 projections -> <DATA>/raw/noaa_coops_slr_2022/
 $PY gauge_check.py                       # -> tables/gauge_check.csv
 $PY deep_pits.py                         # -> tables/deep_pits.csv
-$PY flat_surfaces.py                      # -> tables/flat_surface_share.csv
+$PY flat_surfaces.py                     # -> tables/flat_surface_share.csv
+sbatch jobs/extent_gap.sbatch            # extent_gap.py -> figures/extent_gap.png (caches clipped polygons)
 $PY figures.py                           # -> figures/*.png (or name figures, e.g. `figures.py gauges`)
 ```
 
