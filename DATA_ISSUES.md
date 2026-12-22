@@ -75,7 +75,7 @@ The paper's Usage Notes say "Each geodatabase contains files for each of the 5 S
 
 Coordinates are in EPSG:6393, metres.
 
-The polygon layers have a larger bounding box than the rasters, but that does not mean they cover more of the modeled area. Beyond the raster grid they hold only a smooth band along the shoreline (figure below). An earlier version of this note (commit 565b46c) said the polygons covered Utqiaġvik and the western Aleutians; that was wrong.
+The polygon layers have a larger bounding box than the rasters, but that does not mean they cover more of the modeled area. Beyond the raster grid they hold only a smooth band along the shoreline (figure below).
 
 ![High 2100 depth raster and Area polygons near Utqiaġvik and Attu](eda/figures/extent_gap.png)
 
