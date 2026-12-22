@@ -1,0 +1,456 @@
+{
+  "_mock": "Mock response for frontend development. Values are real (rasdaman slr_community_depth_test); URLs and the endpoint shape are placeholders until the API is built.",
+  "request": {
+    "endpoint": "/slr/community/AK271",
+    "params": {
+      "scenario": "Intermediate",
+      "map_year": 2100
+    }
+  },
+  "community": {
+    "id": "AK271",
+    "name": "Newtok",
+    "latitude": 60.9427,
+    "longitude": -164.629,
+    "modeled": true
+  },
+  "source": "EPA spatially explicit sea level rise projections (doi:10.23719/1532235), NOAA 2022 median projections, Alaska",
+  "scenarios": [
+    "Low",
+    "Intermediate",
+    "High"
+  ],
+  "years": [
+    2020,
+    2030,
+    2040,
+    2050,
+    2060,
+    2070,
+    2080,
+    2090,
+    2100
+  ],
+  "units": {
+    "depth": "ft of water below projected local mean sea level",
+    "area": "km2",
+    "rise": "ft of relative sea level change since 2020 (median over pixels inundated in both years within 5 km; negative = sea level falls relative to rising land)"
+  },
+  "definitions": {
+    "inundated": "below projected local mean sea level and hydrologically connected to the sea (EPA method)",
+    "new_inundation_km2": "area inundated in this year but not in the same scenario's 2020 layer, within 1 km / 5 km of the community point",
+    "no_longer_inundated_km2": "area inundated in 2020 but not in this year (land rising faster than the sea)",
+    "point_first_inundated": "first decade the pixel containing the community point is newly inundated; null = not by 2100"
+  },
+  "labels": {
+    "new_inundation": "Newly below sea level",
+    "no_longer_inundated": "Newly above sea level",
+    "first_inundated": "Year first below sea level",
+    "rise": "Sea level change since 2020",
+    "depth": "Depth below sea level"
+  },
+  "point_first_inundated": {
+    "Low": null,
+    "Intermediate": null,
+    "High": null
+  },
+  "summary": {
+    "Low": [
+      {
+        "year": 2020,
+        "depth_ft_at_point": null,
+        "rise_ft": 0.0,
+        "new_inundation_km2_1km": 0.0,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 0.0,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2030,
+        "depth_ft_at_point": null,
+        "rise_ft": 0.1,
+        "new_inundation_km2_1km": 0.009,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 0.126,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2040,
+        "depth_ft_at_point": null,
+        "rise_ft": 0.2,
+        "new_inundation_km2_1km": 0.017,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 0.223,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2050,
+        "depth_ft_at_point": null,
+        "rise_ft": 0.3,
+        "new_inundation_km2_1km": 0.026,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 0.331,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2060,
+        "depth_ft_at_point": null,
+        "rise_ft": 0.38,
+        "new_inundation_km2_1km": 0.033,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 0.416,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2070,
+        "depth_ft_at_point": null,
+        "rise_ft": 0.45,
+        "new_inundation_km2_1km": 0.042,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 0.524,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2080,
+        "depth_ft_at_point": null,
+        "rise_ft": 0.51,
+        "new_inundation_km2_1km": 0.048,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 0.668,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2090,
+        "depth_ft_at_point": null,
+        "rise_ft": 0.58,
+        "new_inundation_km2_1km": 0.054,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 0.981,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2100,
+        "depth_ft_at_point": null,
+        "rise_ft": 0.65,
+        "new_inundation_km2_1km": 0.06,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 1.043,
+        "no_longer_inundated_km2_5km": 0.0
+      }
+    ],
+    "Intermediate": [
+      {
+        "year": 2020,
+        "depth_ft_at_point": null,
+        "rise_ft": 0.0,
+        "new_inundation_km2_1km": 0.0,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 0.0,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2030,
+        "depth_ft_at_point": null,
+        "rise_ft": 0.15,
+        "new_inundation_km2_1km": 0.012,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 0.173,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2040,
+        "depth_ft_at_point": null,
+        "rise_ft": 0.29,
+        "new_inundation_km2_1km": 0.026,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 0.322,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2050,
+        "depth_ft_at_point": null,
+        "rise_ft": 0.51,
+        "new_inundation_km2_1km": 0.049,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 0.906,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2060,
+        "depth_ft_at_point": null,
+        "rise_ft": 0.77,
+        "new_inundation_km2_1km": 0.066,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 1.184,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2070,
+        "depth_ft_at_point": null,
+        "rise_ft": 1.07,
+        "new_inundation_km2_1km": 0.083,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 1.496,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2080,
+        "depth_ft_at_point": null,
+        "rise_ft": 1.46,
+        "new_inundation_km2_1km": 0.106,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 2.033,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2090,
+        "depth_ft_at_point": null,
+        "rise_ft": 1.98,
+        "new_inundation_km2_1km": 0.135,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 2.802,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2100,
+        "depth_ft_at_point": null,
+        "rise_ft": 2.6,
+        "new_inundation_km2_1km": 0.176,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 8.076,
+        "no_longer_inundated_km2_5km": 0.0
+      }
+    ],
+    "High": [
+      {
+        "year": 2020,
+        "depth_ft_at_point": null,
+        "rise_ft": 0.0,
+        "new_inundation_km2_1km": 0.0,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 0.0,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2030,
+        "depth_ft_at_point": null,
+        "rise_ft": 0.18,
+        "new_inundation_km2_1km": 0.015,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 0.187,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2040,
+        "depth_ft_at_point": null,
+        "rise_ft": 0.47,
+        "new_inundation_km2_1km": 0.046,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 0.623,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2050,
+        "depth_ft_at_point": null,
+        "rise_ft": 0.89,
+        "new_inundation_km2_1km": 0.075,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 1.279,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2060,
+        "depth_ft_at_point": null,
+        "rise_ft": 1.58,
+        "new_inundation_km2_1km": 0.112,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 2.218,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2070,
+        "depth_ft_at_point": null,
+        "rise_ft": 2.45,
+        "new_inundation_km2_1km": 0.167,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 5.359,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2080,
+        "depth_ft_at_point": null,
+        "rise_ft": 3.5,
+        "new_inundation_km2_1km": 1.042,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 25.755,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2090,
+        "depth_ft_at_point": null,
+        "rise_ft": 4.59,
+        "new_inundation_km2_1km": 1.574,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 33.166,
+        "no_longer_inundated_km2_5km": 0.0
+      },
+      {
+        "year": 2100,
+        "depth_ft_at_point": null,
+        "rise_ft": 5.86,
+        "new_inundation_km2_1km": 1.865,
+        "no_longer_inundated_km2_1km": 0.0,
+        "new_inundation_km2_5km": 42.406,
+        "no_longer_inundated_km2_5km": 0.0
+      }
+    ]
+  },
+  "maps": {
+    "crs": "EPSG:3857",
+    "bounds_note": "Leaflet L.imageOverlay bounds [[south, west], [north, east]]; the PNG is in Web Mercator. The dashed data window inside it is rotated (EPSG:6393 grid); transparent = no data or not inundated.",
+    "first_inundated": {
+      "url": "/slr/community/AK271/map/first_inundated.png?scenario=Intermediate",
+      "mock_file": "slr_community_AK271_Intermediate_first_inundated.png",
+      "bounds": [
+        [
+          60.891305,
+          -164.735987
+        ],
+        [
+          60.994275,
+          -164.522831
+        ]
+      ],
+      "legend": [
+        {
+          "label": "Below sea level in 2020 (mostly existing water)",
+          "color": "#a5d8ff",
+          "opacity": 0.55
+        },
+        {
+          "label": "Newly below sea level 2030–2050",
+          "color": "#a51d1d",
+          "years": [
+            2030,
+            2050
+          ]
+        },
+        {
+          "label": "Newly below sea level 2060–2080",
+          "color": "#e8590c",
+          "years": [
+            2060,
+            2080
+          ]
+        },
+        {
+          "label": "Newly below sea level 2090–2100",
+          "color": "#ffd43b",
+          "years": [
+            2090,
+            2100
+          ]
+        },
+        {
+          "label": "Above sea level by 2100 (land rising)",
+          "color": "#e599f7"
+        }
+      ]
+    },
+    "depth": {
+      "year": 2100,
+      "url": "/slr/community/AK271/map/depth.png?scenario=Intermediate&year=2100",
+      "mock_file": "slr_community_AK271_Intermediate_depth_2100.png",
+      "bounds": [
+        [
+          60.891305,
+          -164.735987
+        ],
+        [
+          60.994275,
+          -164.522831
+        ]
+      ],
+      "legend": [
+        {
+          "label": "0–0.5 ft",
+          "color": "#cde2fb",
+          "range_ft": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "label": "0.5–1 ft",
+          "color": "#9ec5f4",
+          "range_ft": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "label": "1–2 ft",
+          "color": "#6da7ec",
+          "range_ft": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": "2–3 ft",
+          "color": "#3987e5",
+          "range_ft": [
+            2,
+            3
+          ]
+        },
+        {
+          "label": "3–5 ft",
+          "color": "#256abf",
+          "range_ft": [
+            3,
+            5
+          ]
+        },
+        {
+          "label": "5–8 ft",
+          "color": "#184f95",
+          "range_ft": [
+            5,
+            8
+          ]
+        },
+        {
+          "label": "> 8 ft",
+          "color": "#0d366b",
+          "range_ft": [
+            8,
+            100
+          ]
+        }
+      ]
+    },
+    "data_window": {
+      "crs": "EPSG:6393",
+      "geotransform": [
+        -576568.5107,
+        30.9223789666124,
+        0,
+        1268596.767,
+        0,
+        -30.9223789666124
+      ],
+      "size_px": [
+        325,
+        325
+      ]
+    }
+  },
+  "downloads": {
+    "geotiff_first_inundated": {
+      "url": "/slr/community/AK271/first_inundated.tif?scenario=Intermediate",
+      "mock_file": "slr_community_AK271_Intermediate_first_inundated.tif",
+      "crs": "EPSG:6393"
+    }
+  }
+}

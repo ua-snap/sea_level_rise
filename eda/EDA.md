@@ -8,9 +8,10 @@ Problems found along the way are written up in [DATA_ISSUES.md](../DATA_ISSUES.m
 
 - **This is an inundation product, not a sea-level grid.** Each raster holds the water depth (feet, stored as *negative* numbers) on land that would sit below projected mean sea level, if hydrologically connected to the sea, for one of 5 NOAA 2022 scenarios × 14 decades (2020–2150). There is no tidal, storm-surge or erosion component.
 - **The values are what the paper says they are, typically to within 0.02 ft.** Differencing two layers cancels the elevation model and leaves the projected rise. At all 17 Alaska tide gauges with NOAA 2022 projections, that recovered rise matches NOAA's own numbers (median difference 0.02 ft; worst 0.58 ft at Nikiski, where the nearest usable pixels are 25 km away). Under Intermediate, 7 of the 17 gauges (Southeast, Cook Inlet, Kodiak) see sea level *fall* by 2100 because the land is rising.
-- **Raw depth at a point is misleading.** About 17,600 km² is already "inundated" in 2020, mostly flattened lakes, lagoons and river channels in the elevation model, and around communities a single depth value can cover anywhere from a quarter to nearly all of the wet pixels. Community lookups should report **newly inundated area relative to the same scenario's 2020 layer**, which is what `eda/tables/community_summary.csv` does. Even that includes flat basins that join the sea all at once: most of the new area through 2050, and a third of it by 2100 under Intermediate.
+- **Raw depth at a point is misleading.** About 17,600 km² is already "inundated" in 2020, mostly flattened lakes, lagoons and river channels in the elevation model, and around communities a single depth value can cover anywhere from a quarter to nearly all of the wet pixels. Community lookups should report **newly inundated area relative to the same scenario's 2020 layer**, which is what `eda/tables/community_summary.csv` does and what the API can compute from the proposed coverage (§4). Even that includes flat basins that join the sea all at once: most of the new area through 2050, and a third of it by 2100 under Intermediate.
 - **The data need GDAL ≤ 3.12.** GDAL 3.13.x can't open 10 of the 70 rasters, though the data are intact (issue #1). All 70 have been converted losslessly to Cloud-Optimized GeoTIFFs on one canonical grid (3.6 GB total, from 55 GB of geodatabase), which is the ingest-ready form.
 - **Coverage gaps:** neither the depth rasters nor the inundation polygons model the coast north of about 71.1° N, including Utqiaġvik and Point Barrow, or the western Aleutians west of about 179° W (Attu, Shemya, Eareckson) (issue #4). The polygons reach those places only as a band along the shoreline, so a polygon lookup there answers "not inundated" for every scenario and decade. That answer reflects the gap, not the projections. Separately, every polygon is geometrically invalid, and polygon edges are offset from the pixels by up to half a pixel (issue #7).
+- **Proposed coverage:** a 10 km × 10 km window of the depth raster around each of 393 coastal communities, for every scenario and decade (11.6 GB uncompressed, against 1.8 TB for the whole state). A community query then returns *where* the water is, not just how much, and the API can compute summaries such as newly inundated area from those pixels (§4).
 - **What matters for communities:** under the Intermediate scenario, 23 of 392 coastal communities inside the raster gain at least 5 km² of new inundation within 5 km by 2100 (57 under High). The largest are in the Yukon–Kuskokwim Delta and Kotzebue Sound (Selawik, Kotlik, Mountain Village, Chaniliut, Napakiak). Newly wet area often arrives in steps, when a large low basin first connects to the sea.
 
 ---
@@ -106,14 +107,38 @@ The paper gives no Alaska-specific numbers to compare against. Its own validatio
 | Units / description metadata | none | none yet: add on ingest |
 | Coverage | misses W Aleutians and Utqiaġvik; so do the polygons (issue #4) | same |
 
-Things to decide before ingest:
+### Proposed coverage: a 10 km window around each community
 
-- **Coverage shape.** The natural structure is one 4-D coverage (scenario × year × y × x) or five 3-D coverages (year × y × x). Fully expanded that is 70 × 6.5 billion pixels (1.8 TB as Float32), but only 0.3–0.8% of pixels hold data, so the ingest must skip empty tiles.
-- **Sign and baseline.** Store depth as positive feet (or metres) with clear metadata, and decide whether to also publish *new* inundation (wet in year Y, dry in 2020), which is what most users actually want (§2).
-- **CRS.** EPSG:6393 and EPSG:3338 share the projection but differ in datum realization (sub-metre here). Either register EPSG:6393 or relabel deliberately; don't resample.
-- **A much smaller alternative.** Because depth = DEM − SLR wherever a pixel is connected, the 70 layers could in principle be represented by one elevation raster, a per-layer connectivity mask and the NOAA rise surfaces. Not tested here.
+A statewide coverage (scenario × year × y × x) would be 70 × 6.5 billion pixels, 1.8 TB as float32, of which only 0.3–0.8% hold data. And the API's queries are about places: what happens around this community? A single number per community (as in `tables/community_summary.csv`) throws away the spatial pattern, which is the point of this dataset: whether new water reaches the runway, the landfill or the houses, or stays in the tundra ponds 3 km away. So the proposed coverage stores, for each coastal community, a square window of the depth raster centred on the community, and the API returns the whole window.
 
-For a point-lookup API, precomputed per-community metrics (as in `tables/community_summary.csv`) are more useful and less misleading than raw pixel values.
+These are **sparse, high-resolution data**, a **poor fit for Rasdaman WMS, which is designed to return subsets of a full gridded domain**. WMS would mean storing the near-empty statewide grid, and it returns styled pictures rather than the values the community products are computed from. Rasdaman instead serves the windows' values through WCPS. The API attaches each window's georeferencing and returns a GeoTIFF, or a PNG map image with corner coordinates for a web map. See [`coverage/README.md`](../coverage/README.md#why-not-rasdaman-wms).
+
+| Axis | Size | Values |
+|---|---:|---|
+| `community` | 393 | index → SNAP point id (axis `encoding` attribute) |
+| `scenario` | 5 | index → Low … High (axis `encoding` attribute) |
+| `year` | 14 | 2020, 2030, …, 2150 (irregular axis) |
+| `row` | 325 | window row, 0 = northern edge |
+| `col` | 325 | window column, 0 = western edge |
+
+- **Size:** 393 × 5 × 14 × 325 × 325 float32 = **11.6 GB uncompressed**, about 1/150 of the statewide grid. There is no percentile axis because EPA used only NOAA's median.
+- **Window:** 325 × 325 pixels (10.05 km across). The community's pixel sits at the centre (row 162, col 162). This is the same window `community_inundation.py` used for its 5 km-radius metrics, so the API can reproduce every number in `community_summary.csv` from it, including newly inundated area relative to 2020.
+- **Values:** depth as **positive feet**, NaN where not inundated. Each window is an exact cut of EPA's grid: no resampling, values unchanged apart from the sign.
+- **Non-spatial axes.** All five axes use rasdaman `OGC/0/Index1D` CRSs with their own labels, like SNAP's `stream_id` coverages. The pixel axes are window indices, not map coordinates, so they are named `row`/`col` rather than `x`/`y`, which rasdaman, WMS and readers of the API code would all take for geographic axes. WMS and geographic subsetting do not apply. This also sidesteps the EPSG:6393 vs EPSG:3338 question for the coverage itself.
+- **Georeferencing in metadata.** A global attribute `community_metadata` gives each community's id, name, coordinates, window origin (EPSG:6393 upper-left corner) and a `modeled` flag. With the 30.92 m pixel size that is a full geotransform, so the API can return a georeferenced image. Windows are square in Alaska Albers, not north-up: the grid is rotated from true north by about 9° at Kipnuk, 12° at Wales and 19° at Ketchikan, so map displays must place the window by its geotransform.
+- **Communities:** the 392 coastal SNAP points inside the depth-raster grid, plus Utqiaġvik, whose windows are all NaN with `modeled: False`. The API must report it as no data, not "no inundation" (issue #4). Attu, Shemya and Eareckson are left out; they have no permanent population.
+- **Overlap:** windows of neighbouring communities overlap, so some pixels are stored more than once.
+
+Below is what one query returns: Kotlik under Intermediate. The newly wet area jumps between 2050 and 2100 as the basins around the village connect to the sea, which a single number per community would hide.
+
+![One community window from the coverage: Kotlik, Intermediate](figures/coverage_window_example.png)
+
+**Built and verified.** `<DATA>/preprocessed/community_coverage/slr_community_depth.nc` is 0.41 GB compressed (zlib, one chunk per community × scenario).
+- All 27,440 community × scenario × decade windows reproduce `community_inundation.py`: the centre-pixel depth, and the wet and newly wet pixel counts within 5 km.
+- 100 random windows are identical to direct reads of the COGs.
+- Utqiaġvik's windows are all NaN.
+
+The build script, verification and the `wcst_import` recipe are in [`coverage/`](../coverage/README.md). The coverage was ingested on Zeus on 2026-12-22 as the test coverage `slr_community_depth_test`.
 
 ## 5. Questions the data can answer
 
@@ -166,7 +191,7 @@ Yes or no per scenario and decade, from the raster pixel (`wet`) or from the pol
 ## 6. What the data cannot answer
 
 - **Flood frequency or storm impacts.** The layers are mean sea level only: no tides (MHHW), storm surge, waves or sea ice. Mean-sea-level inundation is a lower bound on what communities experience.
-- **Erosion and permafrost thaw.** The elevation model is static. Shoreline retreat and thaw subsidence, which dominate near-term risk in many western Alaska communities, are not modelled.
+- **Erosion and permafrost thaw.** The elevation model is static. Shoreline retreat and thaw subsidence, which dominate near-term risk in many western Alaska communities, are not modeled.
 - **Uncertainty ranges.** Only NOAA's median is used, not the 17th/83rd percentiles.
 - **Accurate depths on water bodies.** Depths over flattened lakes and channels reflect the DEM's water-surface elevation, not real water depth.
 - **Fine-scale or near-term change.** The elevation model is 30 m and of variable vertical accuracy in Alaska. Changes of a few tenths of a foot are below what it resolves, and that covers most communities through 2050 (median recovered rise 2020–2050 under Intermediate: +0.24 ft).
@@ -195,6 +220,10 @@ $PY deep_pits.py                         # -> tables/deep_pits.csv
 $PY flat_surfaces.py                     # -> tables/flat_surface_share.csv
 sbatch jobs/extent_gap.sbatch            # extent_gap.py -> figures/extent_gap.png (caches clipped polygons)
 $PY figures.py                           # -> figures/*.png (or name figures, e.g. `figures.py gauges`)
+cd ../../coverage
+sbatch jobs/build_community_coverage.sbatch   # -> <DATA>/preprocessed/community_coverage/slr_community_depth.nc
+sbatch jobs/verify_community_coverage.sbatch  # checks it against community_inundation.py and direct COG reads
+$PY plot_window_example.py Kotlik          # -> figures/coverage_window_example.png
 ```
 
 Paper text for searching: `<DATA>/reference/Konfirst_2026_SciData.txt`.
